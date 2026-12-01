@@ -1,329 +1,262 @@
+
 # BanCSU – Banking Management System
 
-**Your Money. Your Future.**
+**Tagline:** Your Money. Your Future.
 
-BanCSU is a web-based banking management system designed to help members and organizations manage their accounts and banking transactions through a user-friendly interface. It also provides administrators with tools for account management, deposit processing, loan monitoring, financial reports, and analytics.
+BanCSU is a web-based banking management system developed as an academic project. It provides banking-related features for individual members, organizations, and administrators through a responsive and user-friendly interface.
 
-BanCSU is an academic project and is not an official banking service of Caraga State University.
+> **Disclaimer:** BanCSU is an academic project and is not an official banking service of Caraga State University. Do not use real financial information or real banking credentials.
 
 ## Table of Contents
 
-- [Project Overview](#project-overview)
-- [Objectives](#objectives)
-- [User Roles](#user-roles)
-- [Features](#features)
-- [Technology Stack](#technology-stack)
-- [Project Folder Structure](#project-folder-structure)
-- [Requirements](#requirements)
-- [Installation and Setup](#installation-and-setup)
-- [Running the Application](#running-the-application)
-- [Building the Application](#building-the-application)
-- [Data and Security Notes](#data-and-security-notes)
-- [Future Improvements](#future-improvements)
-- [Author](#author)
+- [BanCSU – Banking Management System](#bancsu--banking-management-system)
+  - [Table of Contents](#table-of-contents)
+  - [Project Overview](#project-overview)
+  - [Project Objectives](#project-objectives)
+  - [User Roles](#user-roles)
+    - [1. Member](#1-member)
+    - [2. Organization](#2-organization)
+    - [3. Administrator](#3-administrator)
+  - [Features](#features)
+    - [Member Features](#member-features)
+    - [Organization Features](#organization-features)
+    - [Administrator Features](#administrator-features)
+  - [Technology Stack](#technology-stack)
+  - [Project Structure](#project-structure)
+  - [Requirements](#requirements)
+  - [Installation and Setup](#installation-and-setup)
+    - [1. Clone the repository](#1-clone-the-repository)
+    - [2. Open the project folder](#2-open-the-project-folder)
+    - [3. Install dependencies](#3-install-dependencies)
+    - [4. Prepare the local database](#4-prepare-the-local-database)
+  - [Running the Application](#running-the-application)
+  - [Building for Production](#building-for-production)
+  - [Data and Security Notes](#data-and-security-notes)
+  - [Future Improvements](#future-improvements)
+  - [Academic Project](#academic-project)
 
 ## Project Overview
 
-BanCSU is developed to demonstrate how banking operations can be organized into a centralized web application. It provides separate interfaces for members, organizations, and administrators, with features for account management, transaction processing, loan monitoring, and financial reporting.
+BanCSU aims to provide a centralized interface for managing member accounts, transactions, deposits, withdrawals, loans, and organizational banking activities.
 
-The application uses Vue 3, TypeScript, Vite, Vue Router, Pinia, and a JSON Server-based development API.
+The system includes separate interfaces and permissions for members, organizations, and administrators. It uses Vue 3 for the frontend, Pinia for shared application state, and a JSON Server-based backend for local development and data management.
 
-## Objectives
+## Project Objectives
 
-The main objectives of BanCSU are to:
-
-1. Provide a convenient interface for personal and organizational account management.
-2. Organize banking transactions in a centralized system.
-3. Support administrator-managed deposits and withdrawals.
-4. Allow users to review transaction histories and account information.
-5. Monitor loans and identify qualifying early repayments.
-6. Present financial information through reports, charts, and analytics.
-7. Apply responsive design and basic accessibility practices.
+- Provide a responsive and accessible banking interface.
+- Support individual members and organization accounts.
+- Organize account balances and transaction histories.
+- Provide deposit, withdrawal, transfer, QR, and loan workflows.
+- Give administrators tools to review requests and manage accounts.
+- Demonstrate CRUD operations, routing, state management, form validation, and data handling.
+- Apply basic security and usability practices in an academic project.
 
 ## User Roles
 
 ### 1. Member
 
-Members can access personal banking features, including:
-
-- Registering and signing in.
-- Viewing account balances and dashboard information.
-- Sending transfers and reviewing transaction histories.
-- Submitting deposits for cashier or administrator processing.
-- Viewing deposit records and available deposit analytics.
-- Generating and scanning QR codes.
-- Reviewing loan information and repayment details.
-- Managing profile and account preferences.
+Members can access their personal banking dashboard and available banking services.
 
 ### 2. Organization
 
-Organization accounts support organizational banking activities, including:
-
-- Registering an organization account.
-- Viewing organizational account information.
-- Using available banking transaction features.
-- Submitting deposits for administrator or cashier processing.
-- Reviewing transaction histories and deposit records.
-- Accessing applicable loan and account information.
-
-Organization registration may require administrator approval before account access, depending on the implemented workflow.
+Organization users can access organization-related account information and supported banking workflows.
 
 ### 3. Administrator
 
-Administrators can access management features, including:
+Administrators can review and manage supported requests, organizations, loans, users, reports, and other administrative activities.
 
-- Viewing the administrative dashboard.
-- Managing members and organization accounts.
-- Reviewing organization registration requests.
-- Processing deposit and withdrawal transactions.
-- Recording deposits to selected member or organization accounts.
-- Reviewing loan applications and repayment records.
-- Viewing transaction reports and financial summaries.
-- Monitoring early loan repayments.
-- Exporting supported reports as CSV files.
-- Reviewing administrative activity where implemented.
+Access to features depends on the routes, permissions, and functionality implemented in the application.
 
 ## Features
 
-### Authentication and Account Management
+### Member Features
 
-- Member and administrator login interfaces.
-- Personal and organization registration.
-- Role-based navigation and route protection.
-- Password validation and confirmation.
-- Account profile management.
-- Password recovery workflows where configured.
+- Member login and registration
+- Account dashboard and balance display
+- Account balance visibility control
+- Deposit and withdrawal workflows
+- Transfers and transaction history
+- Transaction search and filtering
+- QR code features
+- Loan application and repayment information
+- Profile and account settings
+- Light and dark theme support
 
-### Member and Organization Banking
+### Organization Features
 
-- Account dashboard and balance display.
-- Transaction history and filtering.
-- Transfers with recipient validation.
-- Deposit request and processing workflow.
-- Withdrawal request and approval workflow.
-- QR code generation and scanning for account identification.
-- Loan information and repayment monitoring.
+- Organization account access
+- Organization-related banking information
+- Supported transaction workflows
+- Organization profile management
 
-### Deposit Management
+### Administrator Features
 
-The deposit workflow is designed to support deposits handled by a cashier or administrator.
+- Administrative dashboard
+- Organization management
+- User management
+- Loan request review
+- Deposit and withdrawal request queues
+- Transaction and financial reports
+- Analytics and early-payer information
+- Administrative settings and audit information
 
-1. A member or organization submits a deposit request or presents the deposit details.
-2. The cashier or administrator identifies the correct account.
-3. The administrator records the amount received.
-4. The account balance and transaction record are updated when the deposit is successfully processed.
-5. The deposit appears in the applicable transaction history and reporting views.
-
-The administrative deposit interface is intended to make it easier to search for and select a specific member or organization account.
-
-Deposit analytics may include weekly, monthly, and yearly totals, deposit dates, and comparisons of organizational deposit activity, depending on the implemented reporting logic.
-
-### Loan Management and Early Payer Reporting
-
-- Loan application and review workflows.
-- Loan status monitoring.
-- Repayment tracking.
-- Identification of qualifying early repayments.
-- Early-payer rate and completed-loan summaries.
-- Repayment breakdown visualization.
-- Loan portfolio summaries.
-- CSV export for supported reports.
-
-### Administrative Reports and Analytics
-
-- Transaction volume and transaction type summaries.
-- Deposit, withdrawal, and transfer statistics.
-- Loan portfolio summaries.
-- Early-payer metrics and repayment breakdown charts.
-- Searchable and filterable transaction reports.
-- CSV exports for supported datasets.
+**Note:** The availability and completeness of individual features depend on the current project implementation.
 
 ## Technology Stack
 
 | Technology | Purpose |
 |---|---|
 | Vue 3 | Frontend framework |
-| TypeScript | Type-safe application development |
+| TypeScript | Type-safe JavaScript development |
 | Vite | Development server and build tool |
-| Vue Router 4 | Application routing and navigation |
-| Pinia | Shared application state management |
-| Axios | HTTP requests to the backend API |
-| JSON Server 0.17.4 | Development REST API and data storage |
-| Chart.js and vue-chartjs | Charts and analytics visualizations |
-| QR code libraries | QR code generation and scanning |
-| CSS | Styling and responsive interface design |
-| Vitest and Vue Test Utils | Testing tools, where configured |
+| Vue Router 4 | Application routing |
+| Pinia | Shared state management |
+| Axios | HTTP requests |
+| JSON Server | Local mock REST API |
+| Tailwind CSS | Styling and responsive layouts |
+| VeeValidate | Form validation |
+| Zod | Schema validation |
+| Chart.js | Charts and data visualization |
+| Vitest | Unit testing |
+| Vue Test Utils | Component testing |
 
-## Project Folder Structure
-
-The following structure is based on the files visible in the VS Code Explorer for `BanCSU-Updated_Frontend`.
+## Project Structure
 
 ```text
 BanCSU-Updated_Frontend/
-├── node_modules/
-│
 ├── public/
-│   ├── images/
-│   └── BanCSULogo.png
-│
+│   └── images/
 ├── server/
-│   ├── server.js
-│   └── db.json
-│
+│   └── server.js
 ├── src/
+│   ├── assets/
+│   ├── components/
+│   ├── layouts/
 │   ├── router/
-│   │   └── index.ts
-│   │
 │   ├── stores/
-│   │   └── bank.ts
-│   │
 │   ├── views/
-│   │   ├── admin/
-│   │   │   └── features/
-│   │   │       ├── AdminAnalyticsFeature.vue
-│   │   │       ├── AdminAuditFeature.vue
-│   │   │       ├── AdminDepositFeature.vue
-│   │   │       ├── AdminLoansFeature.vue
-│   │   │       ├── AdminOrganizationsFeature.vue
-│   │   │       ├── AdminOverviewFeature.vue
-│   │   │       ├── AdminQueuesFeature.vue
-│   │   │       ├── AdminReportsFeature.vue
-│   │   │       ├── AdminSettingsFeature.vue
-│   │   │       └── AdminUsersFeature.vue
-│   │   │
-│   │   ├── member/
-│   │   │   └── features/
-│   │   │       ├── MemberHistoryFeature.vue
-│   │   │       ├── MemberLoanFeature.vue
-│   │   │       ├── MemberMoneyFeature.vue
-│   │   │       ├── MemberProfileFeature.vue
-│   │   │       ├── MemberQrFeature.vue
-│   │   │       └── MemberScanFeature.vue
-│   │   │
-│   │   ├── AccountTypeView.vue
-│   │   ├── AdminView.vue
-│   │   ├── BankingView.vue
-│   │   ├── DashboardView.vue
-│   │   ├── LoginView.vue
-│   │   └── RegisterView.vue
-│   │
 │   ├── App.vue
-│   ├── main.ts
-│   ├── styles.css
-│   └── vite-env.d.ts
-│
-├── FEATURES-GUIDE.md
+│   └── main.ts
+├── .gitignore
 ├── index.html
-├── package-lock.json
 ├── package.json
-├── README.md
+├── package-lock.json
 ├── tsconfig.app.json
-├── tsconfig.app.tsbuildinfo
 ├── tsconfig.json
 ├── tsconfig.node.json
 └── vite.config.ts
 ```
 
-**Folder structure notes:**
-
-- `public/` contains static files, including the BanCSU logo.
-- `server/` contains the development server and JSON data file.
-- `src/router/` defines application routes and navigation.
-- `src/stores/` contains shared application state.
-- `src/views/admin/features/` contains modular administrator features.
-- `src/views/member/features/` contains modular member features.
-- `src/views/` contains the main page components.
-- `FEATURES-GUIDE.md` provides additional feature documentation.
-- `package.json` contains project dependencies and npm scripts.
-- `vite.config.ts` contains Vite development configuration.
-
-*Note: The tree reflects the visible files from your screenshots and may not include hidden files or files inside collapsed folders. `node_modules/` is generated by npm and is normally excluded from Git.*
+The exact structure may vary as the project develops. The local database file, `server/db.json`, is intentionally excluded from Git.
 
 ## Requirements
 
-Before running BanCSU, install:
+Install the following before running the application:
 
-- [Node.js](https://nodejs.org/)
-- npm, included with Node.js
-- Visual Studio Code or another code editor
-- A modern web browser
+- [Node.js](https://nodejs.org/) — preferably an LTS version
+- npm, which is included with Node.js
+- [Git](https://git-scm.com/)
+- [Visual Studio Code](https://code.visualstudio.com/) or another code editor
 
 ## Installation and Setup
 
-### Step 1: Open the project
+### 1. Clone the repository
 
-Open the `BanCSU-Updated_Frontend` folder in Visual Studio Code.
+```bash
+git clone https://github.com/newdemeia/BanCSU.git
+```
 
-Open the integrated terminal using **Terminal → New Terminal**. Ensure the terminal is in the project root, where `package.json` is located.
+### 2. Open the project folder
 
-### Step 2: Install dependencies
+```bash
+cd BanCSU
+```
 
-Run:
+### 3. Install dependencies
 
 ```bash
 npm install
 ```
 
-Wait for the installation to finish.
+### 4. Prepare the local database
 
-### Step 3: Start the application
+The project uses a local JSON database for development. If `server/db.json` is required by the server and is not present, create it using the database structure expected by `server/server.js`.
 
-Run the development command configured in `package.json`:
+**Important:** Do not upload the local database or real personal information to GitHub.
+
+## Running the Application
+
+Start the frontend and backend using the configured npm script:
 
 ```bash
 npm run dev
 ```
 
-If the project scripts start both Vite and the backend, both services should run from this command. Otherwise, start the frontend and backend using their configured scripts separately.
+If the project uses separate scripts, start them in separate terminals:
 
-## Running the Application
+```bash
+npm run server
+```
 
-The default Vite frontend address is usually:
+```bash
+npm run vite
+```
+
+The frontend commonly runs at:
 
 ```text
 http://localhost:5173
 ```
 
-If the development API is configured to use port `3001`, its local address is:
+The local API commonly runs at:
 
 ```text
 http://localhost:3001
 ```
 
-The actual addresses depend on the project configuration and terminal output. Keep the required development processes running while using the application.
+The actual ports depend on the project configuration and whether those ports are available.
 
-## Building the Application
+## Building for Production
 
-To run the configured TypeScript checks and build the frontend, use:
+Run the production build:
 
 ```bash
 npm run build
 ```
 
-Resolve any reported errors before deploying the application.
+To preview the production build locally, if the project defines the preview script:
+
+```bash
+npm run preview
+```
 
 ## Data and Security Notes
 
-**BanCSU is an academic development project, not a production banking platform.**
-
-- Do not use real financial information or sensitive customer data.
-- JSON Server is intended for development and is not a substitute for a secure production banking backend.
-- Authentication, authorization, transaction processing, and session handling must be reviewed and hardened before real-world deployment.
-- A production system would require secure server-side authorization, password hashing, robust database transactions, audit logging, input validation, and appropriate data protection measures.
+- `server/db.json` is intended for local development and must not be committed.
+- Keep passwords, access tokens, API keys, and other secrets out of source control.
+- Do not commit `.env` files containing secrets.
+- Use fictional data when demonstrating the application.
+- A frontend-only role check is not sufficient for securing a real banking application.
+- A JSON Server-based backend is suitable for prototyping and coursework, not for handling real financial transactions.
+- Production banking software requires a properly secured backend, authentication, authorization, input validation, audit logging, encrypted communications, and appropriate financial and privacy safeguards.
 
 ## Future Improvements
 
-Possible future enhancements include:
+Potential improvements include:
 
-- Stronger authentication and verification workflows.
-- More comprehensive transaction audit trails.
-- Expanded automated testing.
-- Improved deposit and account analytics.
-- Enhanced reporting and CSV exports.
-- Production database integration.
-- Additional accessibility and usability testing.
-- Production deployment and security hardening.
+- Stronger server-side authentication and authorization
+- One-time password (OTP) verification
+- Transaction PIN verification
+- Account lockout after repeated failed login attempts
+- Session inactivity timeout
+- Improved audit logging
+- More comprehensive automated tests
+- A production-grade database and backend
+- Better reporting and export features
+- Additional accessibility testing
 
----
+## Academic Project
 
-**BanCSU — Your Money. Your Future.**
+BanCSU is developed for educational purposes to demonstrate frontend development, application routing, state management, CRUD operations, validation, and banking workflow design.
+
+It is not an actual bank and must not be used to store real financial data or process real financial transactions.
